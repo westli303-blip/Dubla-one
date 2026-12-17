@@ -1,0 +1,362 @@
+Atue como um desenvolvedor sênior especializado em Flutter, Dart, APIs REST, Android e GitHub Actions.
+
+Crie um aplicativo móvel completo chamado DublaTrack, destinado a Android inicialmente e preparado para futura compilação para iOS.
+
+OBJETIVO
+
+O DublaTrack será um rastreador de filmes, séries e animes dublados. O usuário poderá pesquisar um título, verificar se existe dublagem em Português do Brasil (PT-BR), consultar onde assistir legalmente e salvar títulos para assistir depois.
+
+O aplicativo deve ter uma interface moderna, profissional, rápida e responsiva, inspirada na experiência de aplicativos de streaming, mas sem copiar nenhuma identidade visual protegida.
+
+TECNOLOGIAS
+
+- Flutter
+- Dart com null safety
+- Material 3
+- TMDB API para filmes, séries, animes, imagens, sinopses, gêneros e provedores
+- HTTP para comunicação REST
+- Provider ou Riverpod para gerenciamento de estado
+- Hive para armazenamento local
+- Google Fonts
+- GitHub Actions para compilação automática
+- Android APK como primeiro alvo
+
+ESTRUTURA DO PROJETO
+
+Crie uma estrutura profissional:
+
+lib/
+├── main.dart
+├── models/
+│   ├── media_item.dart
+│   ├── streaming_provider.dart
+│   └── dub_info.dart
+├── services/
+│   ├── tmdb_service.dart
+│   ├── dub_language_service.dart
+│   ├── streaming_service.dart
+│   └── favorites_service.dart
+├── providers/
+│   ├── media_provider.dart
+│   └── favorites_provider.dart
+├── screens/
+│   ├── home_screen.dart
+│   ├── search_screen.dart
+│   ├── details_screen.dart
+│   ├── favorites_screen.dart
+│   └── settings_screen.dart
+├── widgets/
+│   ├── media_card.dart
+│   ├── dubbed_badge.dart
+│   ├── streaming_provider_card.dart
+│   └── search_bar.dart
+└── theme/
+└── app_theme.dart
+
+Também crie:
+
+.github/workflows/flutter.yml
+README.md
+.gitignore
+pubspec.yaml
+LICENSE
+
+FUNCIONALIDADES
+
+1. TELA INICIAL
+
+Criar uma Home moderna contendo:
+
+- Logo/nome DublaTrack
+- Barra de pesquisa
+- Destaques
+- Filmes populares
+- Séries populares
+- Animes
+- Seção "Dublados em PT-BR"
+- Cards com pôster
+- Título
+- Ano
+- Tipo de conteúdo
+- Selo verde "DUBLADO" quando confirmado
+
+Adicionar navegação inferior:
+
+- Início
+- Pesquisar
+- Favoritos
+- Perfil/Configurações
+
+2. PESQUISA
+
+Permitir pesquisar:
+
+- Filmes
+- Séries
+- Animes
+
+A pesquisa deve consultar o TMDB e apresentar resultados em cards.
+
+Adicionar filtros:
+
+- Todos
+- Dublado PT-BR
+- Filmes
+- Séries
+- Animes
+- Netflix
+- Prime Video
+- Crunchyroll
+- Disney+
+- Max
+- Outros provedores disponíveis
+
+3. DUBLAGEM
+
+Criar um serviço separado chamado:
+
+dub_language_service.dart
+
+IMPORTANTE:
+
+Não considere "original_language = pt" como prova de que existe dublagem PT-BR.
+
+O aplicativo deve separar:
+
+1. idioma original;
+2. idioma das faixas de áudio;
+3. disponibilidade do conteúdo;
+4. disponibilidade da dublagem.
+
+Quando uma fonte confiável/licenciada de dados de áudio estiver disponível, o serviço deverá poder ser substituído sem alterar as telas do aplicativo.
+
+Mostrar:
+
+✅ DUBLADO EM PT-BR
+
+ou:
+
+ℹ️ DUBLAGEM PT-BR NÃO CONFIRMADA
+
+Nunca apresentar uma dublagem como confirmada sem dados que realmente sustentem essa informação.
+
+4. PÁGINA DE DETALHES
+
+Ao tocar num título, abrir uma página contendo:
+
+- Pôster
+- Capa/backdrop
+- Título
+- Título original
+- Ano
+- Sinopse
+- Gêneros
+- Tipo
+- Classificação quando disponível
+- Selo de dublagem
+- Onde assistir
+- Plataformas disponíveis
+- Botão Favoritar
+- Botão "Quero Assistir"
+- Trailer oficial quando disponível
+
+5. ONDE ASSISTIR
+
+Usar os dados de provedores disponíveis pelo TMDB.
+
+Mostrar plataformas como:
+
+- Netflix
+- Crunchyroll
+- Prime Video
+- Disney+
+- Max
+- Apple TV
+- outras disponíveis
+
+Separar claramente:
+
+"Disponível"
+
+de:
+
+"Dublagem PT-BR confirmada"
+
+Não afirmar que uma plataforma possui dublagem simplesmente porque ela possui o título.
+
+A região padrão para consulta deve ser configurável e inicialmente usar Brasil (BR).
+
+6. FAVORITOS
+
+Usar Hive para permitir:
+
+- Favoritar
+- Remover favorito
+- Quero Assistir
+- Já Assisti
+
+Os dados devem permanecer salvos mesmo depois de fechar o aplicativo.
+
+7. INTERFACE
+
+Criar uma interface moderna com:
+
+- Material 3
+- Tema escuro como padrão
+- Cards arredondados
+- Animações leves
+- Loading states
+- Empty states
+- Tratamento de erros
+- Skeleton/loading quando apropriado
+- Design responsivo para diferentes tamanhos de Android
+
+Não exagerar nas animações.
+
+8. API TMDB
+
+Criar um serviço limpo para:
+
+- Trending
+- Popular
+- Search
+- Details
+- Genres
+- Watch Providers
+- Videos/Trailers
+
+A chave da API NÃO deve ser escrita diretamente no código.
+
+Usar:
+
+"--dart-define=TMDB_API_KEY=SUA_CHAVE"
+
+O README deve explicar como configurar.
+
+Também criar ".env.example" apenas como referência.
+
+Nunca colocar uma chave real no GitHub.
+
+9. ARQUITETURA
+
+Usar boas práticas:
+
+- Separação de responsabilidades
+- Modelos tipados
+- Null safety
+- Serviços independentes
+- Gerenciamento de estado
+- Tratamento de exceções
+- Código comentado apenas onde realmente necessário
+- Evitar código duplicado
+- Evitar "dynamic" quando for possível usar tipos específicos
+
+10. PUBSPEC
+
+Configurar todas as dependências necessárias, incluindo:
+
+- http
+- hive
+- hive_flutter
+- provider ou riverpod
+- google_fonts
+- flutter_lints
+
+Usar versões compatíveis entre si e com uma versão estável atual do Flutter.
+
+11. GITHUB ACTIONS
+
+Criar:
+
+".github/workflows/flutter.yml"
+
+O workflow deve:
+
+1. Fazer checkout do código.
+2. Instalar Flutter stable.
+3. Executar "flutter pub get".
+4. Executar "flutter analyze".
+5. Executar "flutter test".
+6. Compilar o APK Android.
+7. Disponibilizar o APK como artifact do GitHub Actions.
+
+Criar dois modos quando possível:
+
+- debug APK para testes;
+- release APK para distribuição.
+
+O APK deve ser gerado automaticamente quando houver push na branch "main".
+
+O nome do arquivo final deve ser semelhante a:
+
+"DublaTrack-release.apk"
+
+12. README
+
+Criar um README completo explicando:
+
+- O que é DublaTrack
+- Funcionalidades
+- Tecnologias
+- Estrutura do projeto
+- Como instalar Flutter
+- Como configurar TMDB
+- Como executar localmente
+- Como gerar APK
+- Como usar GitHub Actions
+- Como instalar o APK no Android
+- Aviso sobre dados de disponibilidade e dublagem
+- Roadmap
+
+13. TESTES
+
+Criar testes básicos para:
+
+- Modelos
+- Serviço de favoritos
+- Pesquisa
+- Estados principais
+- Parsing das respostas da API
+
+14. SEGURANÇA E QUALIDADE
+
+Não colocar:
+
+- chaves de API;
+- senhas;
+- tokens;
+- credenciais;
+
+diretamente no código ou no GitHub.
+
+Usar variáveis de ambiente/segredos quando necessário.
+
+O projeto deve executar:
+
+"flutter analyze"
+
+sem erros.
+
+Também deve executar:
+
+"flutter test"
+
+sem falhas.
+
+RESULTADO FINAL
+
+Entregue o projeto completo e funcional, pronto para ser colocado diretamente em um repositório GitHub chamado:
+
+Dubla-one
+
+O projeto deve estar preparado para que, depois de fazer:
+
+"git push"
+
+o GitHub Actions compile automaticamente o aplicativo Android e disponibilize o arquivo:
+
+DublaTrack-release.apk
+
+como artifact para download.
+
+Não entregue apenas exemplos ou trechos de código. Gere todos os arquivos necessários do projeto, com código completo, consistente e compilável.
