@@ -1,0 +1,29 @@
+name: Gerar APK
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Compilar
+        run: |
+          unzip -q one-rede.zip -d fonte
+          flutter create --org com.onerede --platforms android app
+          cp -r fonte/gerenciador_rede/lib fonte/gerenciador_rede/android app/
+          rm -f app/test/widget_test.dart
+          cd app
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../OneRede.apk
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ github.run_number }}" OneRede.apk --title "One Rede ${{ github.run_number }}" --notes "APK para Android 10+"
