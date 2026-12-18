@@ -55,7 +55,7 @@ lib/
     └── media_card.dart
 ```
 
-## 3. GitHub
+3. GitHub
 
 Depois de criar o repositório:
 
