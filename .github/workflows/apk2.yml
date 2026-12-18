@@ -1,0 +1,38 @@
+name: Build APK v2
+on:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Gerar pasta android
+        run: |
+          rm -rf android
+          flutter create . --platforms=android --project-name smart_one --org com.smartone
+      - name: Permissão de internet
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' $M || \
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $M
+      - run: echo "TMDB_API_KEY=" > .env
+      - run: flutter pub get
+      - name: Compilar APK
+        run: |
+          set -o pipefail
+          flutter build apk --release 2>&1 | tee build.log
+      - name: Mostrar causa do erro
+        if: failure()
+        run: grep -n -A15 "What went wrong" build.log || tail -60 build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smart-one-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
